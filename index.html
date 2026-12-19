@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор подарков</title>
+
+    <style>
+        body {
+            background: #202020;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .calculator {
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .gift-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .field {
+            flex: 1;
+            text-align: left;
+        }
+
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px;
+            font-size: 17px;
+            border: 1px solid #555;
+            border-radius: 8px;
+            background: #303030;
+            color: white;
+        }
+
+        label {
+            display: block;
+            margin-top: 7px;
+            color: #bbb;
+            font-size: 14px;
+        }
+
+        #total {
+            margin-top: 30px;
+            font-size: 26px;
+            color: #a78bfa;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <h1>Калькулятор подарков</h1>
+
+    <div id="gift-list">
+
+        <div class="gift-row">
+            <div class="field">
+                <input type="number" min="0" placeholder="0" class="quantity">
+                <label>Сколько подарков?</label>
+            </div>
+
+            <div class="field">
+                <input type="number" min="0" step="0.01" placeholder="0" class="price">
+                <label>Стоимость подарка:</label>
+            </div>
+        </div>
+        
+        <div class="gift-row">
+            <div class="field">
+                <input type="number" min="0" placeholder="0" class="quantity">
+                <label>Сколько подарков?</label>
+            </div>
+
+            <div class="field">
+                <input type="number" min="0" step="0.01" placeholder="0" class="price">
+                <label>Стоимость подарка:</label>
+            </div>
+        </div>
+
+        <div class="gift-row">
+            <div class="field">
+                <input type="number" min="0" placeholder="0" class="quantity">
+                <label>Сколько подарков?</label>
+            </div>
+
+            <div class="field">
+                <input type="number" min="0" step="0.01" placeholder="0" class="price">
+                <label>Стоимость подарка:</label>
+            </div>
+        </div>
+
+        <div class="gift-row">
+            <div class="field">
+                <input type="number" min="0" placeholder="0" class="quantity">
+                <label>Сколько подарков?</label>
+            </div>
+
+            <div class="field">
+                <input type="number" min="0" step="0.01" placeholder="0" class="price">
+                <label>Стоимость подарка:</label>
+            </div>
+        </div>
+
+        <div class="gift-row">
+            <div class="field">
+                <input type="number" min="0" placeholder="0" class="quantity">
+                <label>Сколько подарков?</label>
+            </div>
+
+            <div class="field">
+                <input type="number" min="0" step="0.01" placeholder="0" class="price">
+                <label>Стоимость подарка:</label>
+            </div>
+        </div>
+
+    </div>
+
+    <h2 id="total">Итого: 0 ₽</h2>
+
+</div>
+
+<script>
+    const inputs = document.querySelectorAll("input");
+
+    function calculate() {
+        let total = 0;
+
+        for (let i = 0; i < 4; i++) {
+            const quantity = Number(
+                document.querySelectorAll(".quantity")[i].value
+            );
+
+            const price = Number(
+                document.querySelectorAll(".price")[i].value
+            );
+
+            total += quantity * price;
+        }
+
+        document.getElementById("total").textContent =
+            "Итого: " + total.toLocaleString("ru-RU") + " ₽";
+    }
+
+    inputs.forEach(input => {
+        input.addEventListener("input", calculate);
+    });
+</script>
+
+</body>
+</html>
