@@ -1,161 +1,191 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Калькулятор подарков</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             background: #202020;
             color: white;
             font-family: Arial, sans-serif;
-            padding: 30px;
+            padding: 30px 15px;
+            margin: 0;
             text-align: center;
         }
 
         .calculator {
             max-width: 500px;
-            margin: auto;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .header img {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 0;
         }
 
         .gift-row {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-
-        .field {
-            flex: 1;
+            background: #303030;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 12px;
             text-align: left;
         }
 
-        input {
-            box-sizing: border-box;
-            width: 100%;
-            padding: 12px;
-            font-size: 17px;
-            border: 1px solid #555;
-            border-radius: 8px;
-            background: #303030;
-            color: white;
-        }
-
-        label {
+        .gift-row label {
             display: block;
-            margin-top: 7px;
-            color: #bbb;
-            font-size: 14px;
+            margin-bottom: 7px;
+            margin-top: 10px;
+            color: #cccccc;
         }
 
-        #total {
-            margin-top: 30px;
-            font-size: 26px;
+        .gift-row input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #555;
+            border-radius: 7px;
+            background: #202020;
+            color: white;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .gift-row input:focus {
+            border-color: #a78bfa;
+        }
+
+        .total {
+            margin-top: 25px;
+            font-size: 24px;
+            font-weight: bold;
             color: #a78bfa;
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                gap: 6px;
+            }
+
+            .header img {
+                width: 55px;
+                height: 55px;
+            }
+
+            h1 {
+                font-size: 21px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<div class="calculator">
+    <div class="calculator">
 
-    <h1>Калькулятор подарков</h1>
+        <div class="header">
+            <img src="hugeGift.png" alt="Красный подарок">
 
-    <div id="gift-list">
+            <h1>Калькулятор подарков</h1>
 
-        <div class="gift-row">
-            <div class="field">
-                <input type="number" min="0" placeholder="0" class="quantity">
-                <label>Сколько подарков?</label>
-            </div>
-
-            <div class="field">
-                <input type="number" min="0" step="0.01" placeholder="0" class="price">
-                <label>Стоимость подарка:</label>
-            </div>
-        </div>
-        
-        <div class="gift-row">
-            <div class="field">
-                <input type="number" min="0" placeholder="0" class="quantity">
-                <label>Сколько подарков?</label>
-            </div>
-
-            <div class="field">
-                <input type="number" min="0" step="0.01" placeholder="0" class="price">
-                <label>Стоимость подарка:</label>
-            </div>
+            <img src="bigGift.png" alt="Белый подарок">
         </div>
 
         <div class="gift-row">
-            <div class="field">
-                <input type="number" min="0" placeholder="0" class="quantity">
-                <label>Сколько подарков?</label>
-            </div>
+            <label>Сколько подарков?</label>
+            <input type="number" class="quantity" placeholder="0" min="0">
 
-            <div class="field">
-                <input type="number" min="0" step="0.01" placeholder="0" class="price">
-                <label>Стоимость подарка:</label>
-            </div>
+            <label>Стоимость подарка:</label>
+            <input type="number" class="price" placeholder="0" min="0" step="0.01">
         </div>
 
         <div class="gift-row">
-            <div class="field">
-                <input type="number" min="0" placeholder="0" class="quantity">
-                <label>Сколько подарков?</label>
-            </div>
+            <label>Сколько подарков?</label>
+            <input type="number" class="quantity" placeholder="0" min="0">
 
-            <div class="field">
-                <input type="number" min="0" step="0.01" placeholder="0" class="price">
-                <label>Стоимость подарка:</label>
-            </div>
+            <label>Стоимость подарка:</label>
+            <input type="number" class="price" placeholder="0" min="0" step="0.01">
         </div>
 
         <div class="gift-row">
-            <div class="field">
-                <input type="number" min="0" placeholder="0" class="quantity">
-                <label>Сколько подарков?</label>
-            </div>
+            <label>Сколько подарков?</label>
+            <input type="number" class="quantity" placeholder="0" min="0">
 
-            <div class="field">
-                <input type="number" min="0" step="0.01" placeholder="0" class="price">
-                <label>Стоимость подарка:</label>
-            </div>
+            <label>Стоимость подарка:</label>
+            <input type="number" class="price" placeholder="0" min="0" step="0.01">
+        </div>
+
+        <div class="gift-row">
+            <label>Сколько подарков?</label>
+            <input type="number" class="quantity" placeholder="0" min="0">
+
+            <label>Стоимость подарка:</label>
+            <input type="number" class="price" placeholder="0" min="0" step="0.01">
+        </div>
+
+        <div class="gift-row">
+            <label>Сколько подарков?</label>
+            <input type="number" class="quantity" placeholder="0" min="0">
+
+            <label>Стоимость подарка:</label>
+            <input type="number" class="price" placeholder="0" min="0" step="0.01">
+        </div>
+
+        <div class="total">
+            Итого: <span id="total">0</span>
         </div>
 
     </div>
 
-    <h2 id="total">Итого: 0 ₽</h2>
+    <script>
+        const quantities = document.querySelectorAll(".quantity");
+        const prices = document.querySelectorAll(".price");
+        const totalElement = document.getElementById("total");
 
-</div>
+        function calculateTotal() {
+            let total = 0;
 
-<script>
-    const inputs = document.querySelectorAll("input");
+            for (let i = 0; i < quantities.length; i++) {
+                const quantity = Math.max(0, Number(quantities[i].value) || 0);
+                const price = Math.max(0, Number(prices[i].value) || 0);
 
-    function calculate() {
-        let total = 0;
+                total += quantity * price;
+            }
 
-        for (let i = 0; i < 4; i++) {
-            const quantity = Number(
-                document.querySelectorAll(".quantity")[i].value
-            );
-
-            const price = Number(
-                document.querySelectorAll(".price")[i].value
-            );
-
-            total += quantity * price;
+            totalElement.textContent = total.toLocaleString("ru-RU", {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 2
+            });
         }
 
-        document.getElementById("total").textContent =
-            "Итого: " + total.toLocaleString("ru-RU") + " ₽";
-    }
+        quantities.forEach(input => {
+            input.addEventListener("input", calculateTotal);
+        });
 
-    inputs.forEach(input => {
-        input.addEventListener("input", calculate);
-    });
-</script>
+        prices.forEach(input => {
+            input.addEventListener("input", calculateTotal);
+        });
+    </script>
 
 </body>
 </html>
