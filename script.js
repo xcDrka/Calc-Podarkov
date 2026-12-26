@@ -1,3 +1,4 @@
+
 const container = document.getElementById('gifts-container');
 const totalElement = document.getElementById('total');
 const addRowBtn = document.getElementById('add-row-btn');
@@ -5,95 +6,141 @@ const resetBtn = document.getElementById('reset-btn');
 
 const STORAGE_KEY = 'giftCalculatorData';
 
-// Инициализация: загрузка из localStorage или создание одной пустой строки
+// Initialize the calculator and restore saved data
 function init() {
     const savedData = localStorage.getItem(STORAGE_KEY);
+
     if (savedData) {
-        const data = JSON.parse(savedData);
-        if (data.length === 0) data.push({ qty: '', price: '' });
-        data.forEach(row => createRow(row.qty, row.price));
+        try {
+            const data = JSON.parse(savedData);
+
+            if (!Array.isArray(data)) {
+                throw new Error('Invalid saved data format');
+            }
+
+            if (data.length === 0) {
+                createRow();
+            } else {
+                data.forEach(row => {
+                    createRow(row.qty ?? '', row.price ?? '');
+                });
+            }
+        } catch (error) {
+            console.error('Failed to restore saved data:', error);
+            localStorage.removeItem(STORAGE_KEY);
+            createRow();
+        }
     } else {
         createRow();
     }
+
     calculateTotal();
 }
 
-// Создание HTML-строки подарка
+// Create a new gift row
 function createRow(qty = '', price = '') {
     const row = document.createElement('div');
     row.className = 'gift-row';
-    row.innerHTML = 
-        <button class="btn-remove" title="Удалить строку">×</button>
+
+    row.innerHTML = `
+        <button class="btn-remove" type="button" title="Remove row">×</button>
+
         <label>Сколько подарков?</label>
-        <input type="number" class="quantity" placeholder="0" min="0" value="${qty}">
+        <input type="number" class="quantity" placeholder="0" min="0">
+
         <label>Стоимость одного подарка (₽):</label>
-        <input type="number" class="price" placeholder="0" min="0" step="0.01" value="${price}">
-    ;
+        <input type="number" class="price" placeholder="0" min="0" step="0.01">
+    `;
+
+    row.querySelector('.quantity').value = qty;
+    row.querySelector('.price').value = price;
+
     container.appendChild(row);
 }
 
-// Оптимизированный расчёт суммы (делегирование не нужно для расчёта, просто перебор)
+// Calculate the total cost of all gifts
 function calculateTotal() {
     let total = 0;
-    const rows = document.querySelectorAll('.gift-row');
-    
+
+    const rows = container.querySelectorAll('.gift-row');
+
     rows.forEach(row => {
-        const qty = parseFloat(row.querySelector('.quantity').value) || 0;
-        const price = parseFloat(row.querySelector('.price').value) || 0;
-        total += qty * price;
+        const quantity = Math.max(
+            0,
+            Number(row.querySelector('.quantity').value) || 0
+        );
+
+        const price = Math.max(
+            0,
+            Number(row.querySelector('.price').value) || 0
+        );
+
+        total += quantity * price;
     });
 
     totalElement.textContent = total.toLocaleString('ru-RU', {
         minimumFractionDigits: 0,
         maximumFractionDigits: 2
     });
-    
+
     saveData();
 }
 
-// Сохранение текущего состояния в localStorage
+// Save calculator data to localStorage
 function saveData() {
-    const rows = document.querySelectorAll('.gift-row');
+    const rows = container.querySelectorAll('.gift-row');
+
     const data = Array.from(rows).map(row => ({
         qty: row.querySelector('.quantity').value,
         price: row.querySelector('.price').value
     }));
+
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 }
 
-// Делегирование событий: ОДИН слушатель на весь контейнер
-container.addEventListener('input', (e) => {
-    if (e.target.classList.contains('quantity') || e.target.classList.contains('price')) {
-        // Защита от отрицательных чисел
-        if (e.target.value < 0) e.target.value = 0;
+// Handle input changes using event delegation
+container.addEventListener('input', event => {
+    if (
+        event.target.classList.contains('quantity') ||
+        event.target.classList.contains('price')
+    ) {
+        if (Number(event.target.value) < 0) {
+            event.target.value = 0;
+        }
+
         calculateTotal();
     }
 });
 
-container.addEventListener('click', (e) => {
-    if (e.target.classList.contains('btn-remove')) {
-        const rows = document.querySelectorAll('.gift-row');
+// Handle gift row removal
+container.addEventListener('click', event => {
+    if (event.target.classList.contains('btn-remove')) {
+        const rows = container.querySelectorAll('.gift-row');
+        const row = event.target.closest('.gift-row');
+
         if (rows.length > 1) {
-            e.target.closest('.gift-row').remove();
-            calculateTotal();
+            row.remove();
         } else {
-            // Если строка последняя, просто очищаем её
-            const row = e.target.closest('.gift-row');
             row.querySelector('.quantity').value = '';
             row.querySelector('.price').value = '';
-            calculateTotal();
         }
+
+        calculateTotal();
     }
 });
 
-// Кнопка добавления новой строки
+// Add a new gift row
 addRowBtn.addEventListener('click', () => {
     createRow();
-    // Прокрутка к новой строке на мобильных
-    container.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    calculateTotal();
+
+    container.lastElementChild.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
 });
 
-// Кнопка полного сброса
+// Reset the entire calculator
 resetBtn.addEventListener('click', () => {
     if (confirm('Вы уверены, что хотите очистить все данные?')) {
         container.innerHTML = '';
@@ -102,5 +149,5 @@ resetBtn.addEventListener('click', () => {
     }
 });
 
-// Запуск приложения
+// Start the calculator
 init();
