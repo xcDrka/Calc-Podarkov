@@ -1,71 +1,32 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Калькулятор подарков</title>
-
+    <title>Калькулятор подарков Pro</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
-
 <body>
     <div class="calculator">
-
         <div class="header">
-            <img src="Images/hugeGift-1.webp" alt="Огромный подарок">
-
+            <img src="Images/hugeGift-1.webp" alt="Подарок" onerror="this.style.display='none'">
             <h1>Калькулятор подарков</h1>
-
-            <img src="Images/bigGift-1.webp" alt="Большой подарок">
+            <img src="Images/bigGift-1.webp" alt="Подарок" onerror="this.style.display='none'">
         </div>
 
-        <div class="gift-row">
-            <label>Сколько подарков?</label>
-            <input type="number" class="quantity" placeholder="0" min="0">
-
-            <label>Стоимость подарка:</label>
-            <input type="number" class="price" placeholder="0" min="0" step="0.01">
+        <div id="gifts-container" class="gifts-container">
+            <!-- Строки будут добавляться сюда через JS -->
         </div>
 
-        <div class="gift-row">
-            <label>Сколько подарков?</label>
-            <input type="number" class="quantity" placeholder="0" min="0">
-
-            <label>Стоимость подарка:</label>
-            <input type="number" class="price" placeholder="0" min="0" step="0.01">
-        </div>
-
-        <div class="gift-row">
-            <label>Сколько подарков?</label>
-            <input type="number" class="quantity" placeholder="0" min="0">
-
-            <label>Стоимость подарка:</label>
-            <input type="number" class="price" placeholder="0" min="0" step="0.01">
-        </div>
-
-        <div class="gift-row">
-            <label>Сколько подарков?</label>
-            <input type="number" class="quantity" placeholder="0" min="0">
-
-            <label>Стоимость подарка:</label>
-            <input type="number" class="price" placeholder="0" min="0" step="0.01">
-        </div>
-
-        <div class="gift-row">
-            <label>Сколько подарков?</label>
-            <input type="number" class="quantity" placeholder="0" min="0">
-
-            <label>Стоимость подарка:</label>
-            <input type="number" class="price" placeholder="0" min="0" step="0.01">
+        <div class="controls">
+            <button id="add-row-btn" class="btn btn-add">+ Добавить подарок</button>
+            <button id="reset-btn" class="btn btn-reset">Очистить всё</button>
         </div>
 
         <div class="total">
-            Итого: <span id="total">0</span>
+            Итого: <span id="total">0</span> ₽
         </div>
-
     </div>
 </body>
 </html>
