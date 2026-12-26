@@ -7,100 +7,11 @@
 
     <title>Калькулятор подарков</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            background: #202020;
-            color: white;
-            font-family: Arial, sans-serif;
-            padding: 30px 15px;
-            margin: 0;
-            text-align: center;
-        }
-
-        .calculator {
-            max-width: 500px;
-            margin: 0 auto;
-        }
-
-        .header {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 30px;
-        }
-
-        .header img {
-            width: 75px;
-            height: 75px;
-            object-fit: contain;
-        }
-
-        h1 {
-            font-size: 28px;
-            margin: 0;
-        }
-
-        .gift-row {
-            background: #303030;
-            padding: 15px;
-            margin-bottom: 15px;
-            border-radius: 12px;
-            text-align: left;
-        }
-
-        .gift-row label {
-            display: block;
-            margin-bottom: 7px;
-            margin-top: 10px;
-            color: #cccccc;
-        }
-
-        .gift-row input {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #555;
-            border-radius: 7px;
-            background: #202020;
-            color: white;
-            font-size: 16px;
-            outline: none;
-        }
-
-        .gift-row input:focus {
-            border-color: #a78bfa;
-        }
-
-        .total {
-            margin-top: 25px;
-            font-size: 24px;
-            font-weight: bold;
-            color: #a78bfa;
-        }
-
-        @media (max-width: 480px) {
-            .header {
-                gap: 6px;
-            }
-
-            .header img {
-                width: 55px;
-                height: 55px;
-            }
-
-            h1 {
-                font-size: 21px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
-
     <div class="calculator">
 
         <div class="header">
@@ -156,36 +67,5 @@
         </div>
 
     </div>
-
-    <script>
-        const quantities = document.querySelectorAll(".quantity");
-        const prices = document.querySelectorAll(".price");
-        const totalElement = document.getElementById("total");
-
-        function calculateTotal() {
-            let total = 0;
-
-            for (let i = 0; i < quantities.length; i++) {
-                const quantity = Math.max(0, Number(quantities[i].value) || 0);
-                const price = Math.max(0, Number(prices[i].value) || 0);
-
-                total += quantity * price;
-            }
-
-            totalElement.textContent = total.toLocaleString("ru-RU", {
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 2
-            });
-        }
-
-        quantities.forEach(input => {
-            input.addEventListener("input", calculateTotal);
-        });
-
-        prices.forEach(input => {
-            input.addEventListener("input", calculateTotal);
-        });
-    </script>
-
 </body>
 </html>
